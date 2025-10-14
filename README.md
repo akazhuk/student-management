@@ -1,9 +1,9 @@
 # student-management
 
-#### 1. 介绍
+#### 介绍
 我的第一个springboot项目
 
-#### 2. 软件架构
+#### 软件架构
 JAVA 17
 
 SpringBoot
@@ -13,7 +13,7 @@ MyBatis
 
 
 
-#### 3. 安装教程
+#### 1. 安装教程
 
 1.  使用 Spring Initializr 安装
     - 填写项目信息，添加以下依赖：
@@ -26,7 +26,7 @@ MyBatis
     - 点击 "Generate" 下载项目压缩包，解压后，在 VS Code 中选择 "File" -> "Open Folder" 打开该项目。
 
 
-#### 4. 使用MySql
+#### 2. 使用MySql
 
 1. 打开 MySQL 客户端（如 Navicat、SQLyog 或命令行），创建数据库 `student_db`
 
@@ -58,7 +58,7 @@ MyBatis
 
 
 
-#### 5. 配置项目核心文件
+#### 3. 配置项目核心文件
 
 ​	在 `src/main/resources` 下，将默认的 `application.properties` 改为 `application.yml`（语法更简洁），内容如下：
 
@@ -88,7 +88,7 @@ mybatis:
 
 
 
-#### 6. 项目架构
+#### 4. 项目架构
 
 ```plaintext
 com.example.studentmanagement
@@ -107,7 +107,7 @@ com.example.studentmanagement
 
 
 
-#### 7. 前端页面（Thymeleaf）
+#### 5. 前端页面（Thymeleaf）
 
 ​	在 `src/main/resources/templates` 下创建 `student` 文件夹，存放 3 个核心页面：
 
@@ -115,25 +115,11 @@ com.example.studentmanagement
 
 
 
-#### 架构说明
+#### 6. 启动测试
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+1. 找到项目启动类 `StudentManagementApplication.java`（自动生成），点击 IDEA 右上角的 **Run** 按钮启动项目。
+2. 启动成功后，打开浏览器访问：`http://localhost:8080/student/list`。
+3. 测试功能：
+   - 点击 “新增学生”，填写信息后提交，列表页应显示新数据。
+   - 点击某条数据的 “编辑”，修改信息后提交，列表页数据应更新。
+   - 点击 “删除”，确认后数据应从列表中移除
