@@ -64,14 +64,14 @@
     <nav th:if="${pageInfo.pages > 1}" aria-label="Page navigation example">
         <ul class="pagination justify-content-center">
             <!-- 首页和上一页 -->
-            <li class="page-item" th:classappend="${pageInfo.isFirstPage} ? 'disabled' : ''">
+            <li class="page-item" th:classappend="${pageInfo.pageNum == 1} ? 'disabled' : ''">
                 <a class="page-link"
                     th:href="@{/student/list(keyword=${keyword}, pageNum=1, pageSize=${pageInfo.pageSize})}"
                     aria-label="First">
                     <span aria-hidden="true">&laquo;&laquo;</span>
                 </a>
             </li>
-            <li class="page-item" th:classappend="${pageInfo.isFirstPage} ? 'disabled' : ''">
+            <li class="page-item" th:classappend="${pageInfo.pageNum == 1} ? 'disabled' : ''">
                 <a class="page-link"
                     th:href="@{/student/list(keyword=${keyword}, pageNum=${pageInfo.pageNum - 1}, pageSize=${pageInfo.pageSize})}"
                     aria-label="Previous">
@@ -88,14 +88,15 @@
             </li>
 
             <!-- 下一页和末页 -->
-            <li class="page-item" th:classappend="${pageInfo.isLastPage} ? 'disabled' : ''">
+            <li class="page-item" th:classappend="${pageInfo.pageNum == pageInfo.pages} ? 'disabled' : ''">
                 <a class="page-link"
                     th:href="@{/student/list(keyword=${keyword}, pageNum=${pageInfo.pageNum + 1}, pageSize=${pageInfo.pageSize})}"
                     aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>
-            <li class="page-item" th:classappend="${pageInfo.isLastPage} ? 'disabled' : ''">
+            
+            <li class="page-item" th:classappend="${pageInfo.pageNum == pageInfo.pages} ? 'disabled' : ''">
                 <a class="page-link"
                     th:href="@{/student/list(keyword=${keyword}, pageNum=${pageInfo.pages}, pageSize=${pageInfo.pageSize})}"
                     aria-label="Last">

@@ -46,12 +46,12 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public int updateStudent(Student student) {
-       return studentMapper.update(student);
+       return studentMapper.updateById(student);
     }
 
     @Override
     public int deleteStudent(Integer id) {
-        return studentMapper.delete(id);
+        return studentMapper.deleteById(id);
     }
 
 
