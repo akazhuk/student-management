@@ -18,7 +18,7 @@ public interface StudentMapper{
     @Select("SELECT * FROM student ORDER BY create_time DESC")
     List<Student> selectAll();
 
-//      // 根据id查询学生
+    // 根据id查询学生
     @Select("SELECT * FROM student WHERE id = #{id}")
     Student selectById(Integer id);
 
