@@ -92,16 +92,23 @@ mybatis:
 
 ```plaintext
 com.example.studentmanagement
-├── entity        # 实体类（对应数据库表）
+│
+├── controller       # 控制层（接收请求，返回响应）
+│   └── StudentController.java
+├── entity          # 实体类（对应数据库表）
 │   └── Student.java
-├── mapper        # MyBatis 映射接口（数据库操作）
+├── exception       # 错误类
+│   └── GlobalExceptionHandler.java
+├── mapper          # MyBatis 映射接口（数据库操作）
 │   └── StudentMapper.java
-├── service       # 业务逻辑层
+├── service         # 业务逻辑层
 │   ├── StudentService.java       # 接口
 │   └── impl
 │       └── StudentServiceImpl.java  # 实现类
-├── controller    # 控制层（接收请求，返回响应）
-│   └── StudentController.java
+├── resources       # 资源类
+│   │── image       # 图片
+│   │── static      # 静态文件
+│   └── templates    # 模版文件
 └── Application.java  # 项目启动类（自动生成，无需修改）
 ```
 
