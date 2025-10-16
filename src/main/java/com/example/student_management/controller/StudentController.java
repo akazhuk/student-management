@@ -10,6 +10,8 @@ import com.example.student_management.entity.Student;
 import com.example.student_management.service.StudentService;
 import com.github.pagehelper.Page;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -63,7 +65,12 @@ public class StudentController {
     
     // 3. 执行新增操作
     @PostMapping("/add")
-    public String add(Student student) {
+    public String add(
+        @RequestParam("age")
+        @Min(value = 13, message = "用户年龄最小13岁")
+        @Max(value = 16, message = "用户年龄最大16岁")
+        Integer age,
+        Student student) {
         studentService.addStudent(student);
         return "redirect:/student/list";  // 新增后重定向到列表页
     }
