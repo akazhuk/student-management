@@ -126,4 +126,4 @@ com.example.studentmanagement
 
 
 #### 7. 界面示例
-[!index]["/image/index.png"]
+![Index](src/main/resources/image/index.png)
